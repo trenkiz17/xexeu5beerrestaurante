@@ -1,5 +1,12 @@
 'use strict';
+let lastRemoved = null;
 function renderCart(){
+  $('restore').hidden = !lastRemoved;
+  const summary = summarize(cart);
+  $('amounts').textContent = summary.qty + (summary.qty===1?' marmita':' marmitas')+' · '+summary.drinks+(summary.drinks===1?' bebida':' bebidas');
+  $('mealCost').textContent = money(summary.meals);
+  $('extraCost').textContent = money(summary.extras);
+  $('daysNotice').hidden = summary.days <= 1;
   $('orders').replaceChildren();
   $('review').hidden=!cart.length;
   const lines=['Olá, Xexéu 5! Poderiam confirmar a disponibilidade deste pedido?'];
@@ -23,7 +30,10 @@ function renderCart(){
       const next=cart.slice();
       if(delta) next[i]={...item,qty:item.qty+delta};
       else next.splice(i,1);
-      if(save(next)) renderCart();
+      if(save(next)){
+        if(!delta) lastRemoved={item,index:i};
+        renderCart();
+      }
     }
     less.onclick=()=>change(-1);
     more.onclick=()=>change(1);
@@ -34,5 +44,15 @@ function renderCart(){
   lines.push('Total dos itens: '+money(total));
   $('whatsapp').href='https://wa.me/5531995956396?text='+encodeURIComponent(lines.join('\n\n'));
 }
-window.addEventListener('storage',()=>{cart=loadCart();count();renderCart();});
+window.addEventListener('storage',()=>{lastRemoved=null;cart=loadCart();count();renderCart();});
 renderCart();
+
+$('restore').onclick = () => {
+  if (!lastRemoved) return;
+  const next = cart.slice();
+  next.splice(lastRemoved.index,0,lastRemoved.item);
+  if(save(next)){
+    lastRemoved=null;
+    renderCart();
+  }
+};

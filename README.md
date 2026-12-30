@@ -20,3 +20,5 @@ Abra `index.html` com um servidor local, por exemplo `python -m http.server 8000
 O catálogo, os horários e a lógica da sacola ficam em `scrpt.js`. A página de revisão e o destino do WhatsApp ficam em `carrinho.js`. Ao mudar horários ou o preço inicial, atualize também o texto das páginas HTML.
 
 A ilustração da capa foi gerada por IA para este projeto.
+
+A revisão mostra o total de marmitas e bebidas separadamente. A sacola avisa quando há dias diferentes e permite desfazer a última remoção enquanto a página permanece aberta.

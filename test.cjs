@@ -16,3 +16,8 @@ test('Usa o horário de Brasília e fecha mais cedo no sábado',()=>{
   assert.match(at('2026-12-27T14:00Z'),/^Fechado/);
   assert.match(at('2026-12-28T11:00Z'),/^Aberto/);
 });
+
+test('Resumo separa marmitas, bebidas e dias',()=>{
+  const {summarize}=require('./scrpt.js');
+  assert.deepEqual(summarize([{size:'Média',qty:2,drinks:['Água Mineral'],day:1},{size:'Pequena',qty:1,drinks:[],day:3}]),{meals:51,extras:3,qty:3,drinks:1,days:2});
+});

@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183e31">
   <title>Minha sacola | Xexéu 5 Restaurante</title>
-  <link rel="stylesheet" href="style.css?v=3">
-  <link rel="stylesheet" href="carrinho.css?v=3">
-  <script defer src="scrpt.js?v=3"></script>
-  <script defer src="carrinho.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="carrinho.css?v=4">
+  <script defer src="scrpt.js?v=4"></script>
+  <script defer src="carrinho.js?v=4"></script>
 </head>
 <body>
 <header>
@@ -22,8 +22,12 @@
 </header>
 <main>
   <section class="wrap"><div class="tag" id="status"></div><h1>Minha <em>sacola</em></h1>
-    <div class="columns"><div><div id="orders"></div><a class="more" href="cardapio.html">+ Montar outra marmita</a></div>
+    <div class="columns"><div><button id="restore" hidden>↶ Desfazer remoção</button><div id="orders"></div><a class="more" href="cardapio.html">+ Montar outra marmita</a></div>
       <aside class="panel" id="review"><h2>Resumo</h2>
+        <p id="amounts"></p>
+        <div class="bill"><span>Marmitas</span><b id="mealCost"></b></div>
+        <div class="bill"><span>Bebidas</span><b id="extraCost"></b></div>
+        <p id="daysNotice" hidden>Seu pedido inclui dias diferentes. Confira o cardápio de cada dia antes de enviar.</p>
         <div class="row">Total dos itens <strong id="total" aria-live="polite"></strong></div>
         <p>Confirme o dia, a disponibilidade e possíveis taxas com o restaurante.</p>
         <a id="whatsapp" class="cta" target="_blank" rel="noopener noreferrer">Revisar no WhatsApp ↗</a>

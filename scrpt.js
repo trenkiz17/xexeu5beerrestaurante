@@ -19,6 +19,16 @@ const week = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const money = value => value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const sum = item => sizes[item.size]*item.qty + item.drinks.reduce((s,key)=>s+drinks[key],0);
 
+function summarize(items){
+  const meals=items.reduce((n,item)=>n+sizes[item.size]*item.qty,0);
+  return {
+    meals, extras:items.reduce((n,item)=>n+sum(item),0)-meals,
+    qty:items.reduce((n,item)=>n+item.qty,0),
+    drinks:items.reduce((n,item)=>n+item.drinks.length,0),
+    days:new Set(items.map(item=>item.day)).size
+  };
+}
+
 function clock(now = new Date()){
   const parts = new Intl.DateTimeFormat('en-US',{
     timeZone:'America/Sao_Paulo', weekday:'short', hour:'2-digit', hourCycle:'h23'
@@ -134,4 +144,4 @@ function init(){
   selectDay(day,old?.foods || []);
 }
 if(typeof document!=='undefined') init();
-if(typeof module!=='undefined') module.exports={normalize,sum,clock};
+if(typeof module!=='undefined') module.exports={normalize,sum,clock,summarize};

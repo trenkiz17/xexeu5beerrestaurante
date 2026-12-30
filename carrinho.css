@@ -5,3 +5,8 @@ article button:disabled{opacity:.4;cursor:default}
 article .remove{background:transparent;color:var(--rust)}
 article .row:last-child{margin-bottom:0}
 #orders:empty::before{content:"Sua sacola está vazia.";display:block;margin:18px 0}
+
+.bill{display:flex;justify-content:space-between;margin-block:8px;color:#385749}
+#review .row{padding-top:16px;border-top:1px solid var(--line)}
+#daysNotice,#restore{background:#f8e7ce;color:#883717;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-weight:650}
+#amounts{color:var(--rust);font-weight:650}
