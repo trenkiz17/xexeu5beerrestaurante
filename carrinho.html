@@ -1,26 +1,42 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <title>Carrinho</title>
-  <link rel="stylesheet" href="carrinho.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183e31">
+  <title>Minha sacola | Xexéu 5 Restaurante</title>
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="carrinho.css?v=3">
+  <script defer src="scrpt.js?v=3"></script>
+  <script defer src="carrinho.js?v=3"></script>
 </head>
 <body>
-<header>🛒 CARRINHO</header>
-
-<div class="container">
-  <div id="listaCarrinho"></div>
-
-  <div class="total">
-    Total: <span id="total">R$ 0,00</span>
-  </div>
-
-  <button class="btn-finalizar" id="finalizar">Finalizar Pedido</button>
-  <button class="btn-voltar" id="voltar">retornar ao cardapio</button>
-  
-</div>
-
-<script src="carrinho.js" defer></script>
+<header>
+  <a class="brand" href="./" aria-label="Xexéu 5 Restaurante">
+    <svg aria-hidden="true" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round">
+      <path d="M6 29 Q28 25 50 29 Q47 47 28 47 Q9 47 6 29ZM19 51h18M17 22c5-6-6-7 0-13M28 21c7-8-7-10 0-18M39 22c5-6-6-7 0-13"/>
+    </svg><span>Xexéu 5<small>RESTAURANTE</small></span>
+  </a>
+  <nav><a href="./">Início</a><a href="cardapio.html">Cardápio</a><a href="#visite">Visite-nos</a></nav>
+  <a class="bag" href="carrinho.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16l1 14H3L4 7Z M8 10V6a4 4 0 0 1 8 0v4"/></svg>Sacola <b id="count">0</b></a>
+</header>
+<main>
+  <section class="wrap"><div class="tag" id="status"></div><h1>Minha <em>sacola</em></h1>
+    <div class="columns"><div><div id="orders"></div><a class="more" href="cardapio.html">+ Montar outra marmita</a></div>
+      <aside class="panel" id="review"><h2>Resumo</h2>
+        <div class="row">Total dos itens <strong id="total" aria-live="polite"></strong></div>
+        <p>Confirme o dia, a disponibilidade e possíveis taxas com o restaurante.</p>
+        <a id="whatsapp" class="cta" target="_blank" rel="noopener noreferrer">Revisar no WhatsApp ↗</a>
+        <p>Você decide quando enviar a mensagem. A sacola fica salva neste navegador.</p>
+      </aside>
+    </div><p id="error" role="alert"></p>
+  </section>
+  <noscript>Ative o JavaScript para montar seu pedido.</noscript>
+</main>
+<footer id="visite">
+  <div><strong>Xexéu 5 Restaurante</strong><a href="https://instagram.com/xexeu5restaurante">Instagram ↗</a></div>
+  <div><strong>Onde estamos</strong><a href="https://maps.google.com/?q=Rua%20Coronel%20Virgílio%20Machado%2C%20300">Rua Coronel Virgílio Machado, 300 ↗</a></div>
+  <div><strong>Horários</strong>Seg a sex · 8h às 18h<br>Sáb · 8h às 14h<br>Dom · Fechado</div>
+</footer>
 </body>
 </html>

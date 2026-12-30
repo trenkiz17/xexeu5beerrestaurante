@@ -1,82 +1,65 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Poppins', sans-serif;
+:root{--ink:#173e32;--rust:#af401e;--paper:#fcf8ed;--line:#dbd8c9;--pad:max(5vw,(100vw - 1320px)/2)}
+*{box-sizing:border-box}
+body,figure,h1,h2,p{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button,a{cursor:pointer}
+button{border:0;background:none;padding:0}
+a{color:inherit;text-decoration:none}
+a:hover,button:hover{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid #2783be;outline-offset:4px}
+header,nav,.brand,.bag,.row,footer,.cta,#days,#special{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:20px var(--pad);border-bottom:1px solid var(--line)}
+.brand{font:bold 31px/1 Georgia,serif;letter-spacing:-1.6px;gap:9px}
+.brand svg{width:49px;color:var(--rust)}
+small,.tag{display:block;font:750 11px/1.3 system-ui;letter-spacing:2px;text-transform:uppercase}
+small{font-size:9px;margin-top:4px}
+nav{gap:3vw;font-weight:600}
+[aria-current],em,.tag,.more,#error{color:var(--rust)}
+.bag,.cta{background:var(--ink);color:white;border-radius:40px;font-weight:650;width:fit-content;padding:12px 20px;gap:10px}
+.bag svg{width:21px}
+.bag b{color:var(--ink);background:var(--paper);border-radius:20px;padding:1px 7px;font-size:13px}
+.hero{display:grid;grid-template-columns:1fr 1fr;background:#f4edda}
+.intro{padding:clamp(56px,6vw,105px) 3vw clamp(56px,6vw,105px) var(--pad);align-self:center}
+h1,h2,legend,footer strong{font: bold clamp(44px,5.65vw,92px)/1.02 Georgia,serif;letter-spacing:-.052em;margin:22px 0}
+h2{font-size:clamp(34px,4vw,64px)}
+p{color:#536055;max-width:46ch;margin:12px 0 24px}
+.intro p{font-size:clamp(17px,1.3vw,21px);max-width:38ch;margin-bottom:30px}
+.cta{background:var(--rust);padding:16px 26px;justify-content:center;gap:24px}
+.cta:hover{background:#873014;text-decoration:none}
+.cta span{font-size:23px;line-height:1}
+.price{margin-top:14px;font-size:14px}
+figure{position:relative;min-height:310px}
+figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+figcaption{position:absolute;right:16px;bottom:12px;font-size:12px;color:white;background:#1b211db0;padding:3px 9px;border-radius:5px}
+.wrap{padding:clamp(44px,5vw,85px) var(--pad);min-height:58vh}
+#days{margin:32px 0 22px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+#days button{padding:14px 4px;border-radius:12px;font-weight:600;border:1px solid var(--line)}
+#days button[aria-pressed=true]{background:var(--ink);color:white}
+#special,.panel{padding:clamp(20px,2.6vw,42px);border-radius:20px;border:1px solid var(--line);background:#fffef9}
+#special strong,legend,aside h2,article h2,footer strong{display:block;font-size:26px;letter-spacing:-.03em;font-family:Georgia,serif;margin:0}
+#special p,aside p:last-child{margin-bottom:0}
+.columns{display:grid;grid-template-columns:1.75fr 1fr;gap:24px;align-items:start}
+aside{position:sticky;top:14px}
+aside .cta{width:100%;padding-inline:10px}
+.row{margin:20px 0;flex-wrap:wrap}
+.row strong{font-size:22px}
+footer{background:var(--ink);color:var(--paper);padding:52px var(--pad);align-items:flex-start;flex-wrap:wrap;gap:30px;font-size:15px}
+footer strong{margin-bottom:14px;font-size:22px}
+@media(max-width:900px){
+.columns,.hero{grid-template-columns:1fr}
+.intro{padding:42px var(--pad)}
+h1{font-size:clamp(39px,10.9vw,76px)}
+figure{min-height:0;aspect-ratio:1.75}
+aside{position:static}
+#special{align-items:start;flex-direction:column}
+#days{grid-template-columns:repeat(3,1fr)}
 }
-
-body {
-  min-height: 100vh;
-  background: linear-gradient(
-    180deg,
-    #000 0%,
-    #1a0000 40%,
-    #c62828 100%
-  );
-  color: #fff;
-}
-
-/* CONTAINER TELA CHEIA */
-.container {
-  min-height: 100vh;
-  width: 100%;
-  padding: 40px 25px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* LOGO */
-.logo img {
-  width: 150px;
-  margin-bottom: 25px;
-}
-
-/* TÍTULO */
-h1 {
-  font-size: 2rem;
-  font-weight: 300;
-  text-align: center;
-}
-
-h1 span {
-  font-weight: 700;
-  font-size: 2.5rem;
-  color: #fff;
-}
-
-/* BOTÕES */
-.buttons {
-  width: 100%;
-  max-width: 420px;
-  margin-top: 40px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.btn {
-  background: rgba(0,0,0,0.6);
-  color: #fff;
-  text-decoration: none;
-  padding: 18px;
-  border-radius: 18px;
-  font-weight: 600;
-  font-size: 1.1rem;
-  border: 2px solid #fff;
-  transition: 0.3s;
-}
-
-.btn:hover {
-  background: #000;
-  transform: scale(1.04);
-}
-
-/* RODAPÉ */
-footer {
-  margin-top: auto;
-  padding-top: 40px;
-  font-size: 0.9rem;
-  opacity: 0.9;
-  text-align: center;
+@media(max-width:680px){
+header{flex-wrap:wrap;padding-block:14px}
+nav{order:3;width:100%;justify-content:space-around;font-size:15px}
+.brand{font-size:26px}
+.brand svg{width:38px}
+.bag{padding:10px 14px;font-size:14px}
+#days button{font-size:14px}
 }
